@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Bài 1
+Viết chương trình khởi tạo một mảng số nguyên gồm 10 phần tử. Chương trình thực hiện tính và hiển thị xem có bao nhiêu số nguyên lớn hơn hoặc bằng 10. -->
+    <label for="input1">Bài 1: Nhập 10 số cách nhau bằng dấu phẩy</label>
+    <input type="text" name="input1" id="input1">
+    <button id="d1">Display</button>
+    <div id="show1"></div>
+    <!-- Bài 2
+Viết chương trình khởi tạo một mảng số nguyên gồm 10 phần tử khác nhau. Chương trình hiển thị phần tử có giá trị lớn nhất trong mảng và vị trí của phần tử đó. -->
+    <label for="input2">Bài 2: Nhập 10 số cách nhau bằng dấu phẩy</label>
+    <input type="text" name="input2" id="input2">
+    <button id="d2">Display</button>
+    <div id="show2"></div>
+<!-- Bài 3
+Viết chương trình khởi tạo một mảng số nguyên. Hiển thị giá trị lớn nhất trong mảng đó. In ra giá trị trung bình của các phần tử trong mảng. -->
+    <label for="">Bài 3: Nhập các phần tử</label>
+    <input type="text" name="input3" id="input3">
+    <button id="d3">Display</button>
+    <div id="show3"></div>
+<!-- 
+Bài 4
+Viết chương trình khởi tạo hoặc nhập vào một mảng số nguyên và đảo ngược các phần tử trong mảng.
+ -->
+    <label for="">Bài 4: Nhập các phần tử</label>
+    <input type="text" name="input4" id="input4">
+    <button id="d4">Display</button>
+    <div id="show4"></div>
+<!-- 
+Bài 5
+Viết chương trình đếm số nguyên âm trong một mảng.
+ -->
+    <label for="">Bài 5: Nhập các phần tử</label>
+    <input type="text" name="input5" id="input5">
+    <button id="d5">Display</button>
+    <div id="show5"></div>
+<!-- 
+Bài 6
+Viết chương trình khởi tạo hoặc nhập vào một mảng số nguyên gồm 10 phần tử. Nhập hoặc tạo một phần tử số nguyên V. Chương trình tìm xem V có nằm trong mảng không.
+
+Nếu V thuộc mảng, in ra: "V is in the array".
+Nếu không, in ra: "V is not in the array".
+ -->
+    <label for="input6">Bài 6: Nhập 10 số cách nhau bằng dấu phẩy</label>
+    <input type="text" id="input6">
+    <label for="v6">Nhập số V</label>
+    <input type="text" id="v6">
+    <button id="d6">Display</button>
+    <div id="show6"></div>
+<!-- 
+Bài 7
+Viết chương trình khởi tạo hoặc nhập vào một mảng số nguyên gồm 10 phần tử. Nhập hoặc tạo một phần tử số nguyên V. Chương trình kiểm tra xem V có thuộc mảng đã cho không.
+
+Nếu V thuộc mảng, xóa V khỏi mảng (dịch các phần tử bên phải V sang vị trí của V và gán 0 cho phần tử cuối cùng của mảng).
+ -->
+    <label for="input7">Bài 7: Nhập 10 số cách nhau bằng dấu phẩy</label>
+    <input type="text" id="input7">
+    <label for="v7">Nhập số V</label>
+    <input type="text" id="v7">
+    <button id="d7">Display</button>
+    <div id="show7"></div>
+<!-- 
+Bài 8
+Viết chương trình khởi tạo hoặc nhập vào một mảng số nguyên gồm 10 phần tử. Chương trình sắp xếp mảng theo thứ tự giảm dần và hiển thị mảng đã được sắp xếp.
+ -->
+    <label for="input8">Bài 8: Nhập 10 số cách nhau bằng dấu phẩy</label>
+    <input type="text" id="input8">
+    <button id="d8">Display</button>
+    <div id="show8"></div>
+<!-- 
+Bài 9
+Viết chương trình khởi tạo hoặc nhập vào hai mảng số nguyên gồm 10 phần tử (gọi là mảng a và b).
+
+Tạo mảng c gồm 20 phần tử.
+Chương trình sẽ lưu các phần tử được nối từ hai mảng b và a vào mảng c.
+Hiển thị mảng c. -->
+    <label for="input9a">Bài 9: Nhập mảng a (10 số cách nhau bằng dấu phẩy)</label>
+    <input type="text" id="input9a">
+    <label for="input9b">Nhập mảng b (10 số cách nhau bằng dấu phẩy)</label>
+    <input type="text" id="input9b">
+    <button id="d9">Display</button>
+    <div id="show9"></div>
+<script>
+    // Bài 1
+    document.getElementById("d1").addEventListener("click", function() {
+        let input1 = document.getElementById("input1").value;
+        // Chuyển giá trị nhập từ chuỗi sang mảng
+        let array1 = input1.split(",").map(Number);
+
+        if (array1.length !== 10) {
+            document.getElementById("show1").innerText = "Vui lòng nhập đúng 10 số.";
+            return;
+        }
+        let count = 0;
+        for (let i = 0; i < array1.length; i++) {
+            if (array1[i] >= 10) {
+                count++;
+            }
+        }
+
+        document.getElementById("show1").innerText = `Có ${count} số lớn hơn hoặc bằng 10.`;
+    });
+    // Bài 2
+    document.getElementById("d2").addEventListener("click", function() {
+        let input2 = document.getElementById("input2").value;
+        let array2 = input2.split(",").map(s => Number(s.trim()));
+
+        // Kiểm tra số lượng phần tử
+        if (array2.length !== 10) {
+            document.getElementById("show2").innerText = "Vui lòng nhập đúng 10 số.";
+            return;
+        }
+
+        // Kiểm tra phần tử có bị trùng không
+        let diffSet = new Set(array2);
+        if (diffSet.size !== 10) {
+            document.getElementById("show2").innerText = "Các phần tử phải khác nhau.";
+            return;
+        }
+
+        // Tìm giá trị lớn nhất và vị trí
+        let max = array2[0];
+        let index = 0;
+        for (let i = 1; i < array2.length; i++) { 
+            if (array2[i] > max) {
+                max = array2[i];
+                index = i;
+            }
+        }
+
+        document.getElementById("show2").innerText = `Giá trị lớn nhất là ${max} tại vị trí thứ ${index}.`;
+    });
+    // Bài 3
+    document.getElementById("d3").addEventListener("click", function() {
+        let input = document.getElementById("input3").value;
+        let array = input.split(",").map(s => Number(s.trim()));
+
+        // Kiểm tra dữ liệu hợp lệ
+        if (array.some(isNaN)) {
+            document.getElementById("show3").innerText = "Vui lòng nhập các số hợp lệ, cách nhau bằng dấu phẩy.";
+            return;
+        }
+
+        // Tìm giá trị lớn nhất
+        let max = array[0];
+        for (let i = 1; i < array.length; i++) {
+            if (array[i] > max) {
+                max = array[i];
+            }
+        }
+
+        // Tính trung bình
+        let sum = array.reduce((acc, val) => acc + val, 0);
+        let average = sum / array.length;
+
+        // Hiển thị kết quả
+        document.getElementById("show3").innerHTML = `
+            Giá trị lớn nhất: ${max}<br>
+            Giá trị trung bình: ${average.toFixed(2)}
+        `;
+    });
+    // Bài 4
+    document.getElementById("d4").addEventListener("click", function() {
+        let input = document.getElementById("input4").value;
+        let array = input.split(",").map(s => Number(s.trim()));
+
+        // Kiểm tra dữ liệu hợp lệ
+        if (array.some(isNaN)) {
+            document.getElementById("show4").innerText = "Vui lòng nhập các số hợp lệ, cách nhau bằng dấu phẩy.";
+            return;
+        }
+
+        // Đảo ngược mảng
+        let reversed = [...array].reverse();
+
+        // Hiển thị kết quả
+        document.getElementById("show4").innerHTML = `
+            Mảng ban đầu: [${array.join(", ")}]<br>
+            Mảng đảo ngược: [${reversed.join(", ")}]
+        `;
+    });
+    // Bài 5
+    document.getElementById("d5").addEventListener("click", function() {
+        let input = document.getElementById("input5").value;
+        let array = input.split(",").map(s => Number(s.trim()));
+
+        // Kiểm tra dữ liệu hợp lệ
+        if (array.some(isNaN)) {
+            document.getElementById("show5").innerText = "Vui lòng nhập các số hợp lệ, cách nhau bằng dấu phẩy.";
+            return;
+        }
+
+        // Đếm số nguyên âm
+        let count = array.filter(num => num < 0).length;
+
+        // Hiển thị kết quả
+        document.getElementById("show5").innerText = `Có ${count} số nguyên âm trong mảng.`;
+    });
+    // Bài 6
+    document.getElementById("d6").addEventListener("click", function() {
+        let array = document.getElementById("input6").value.split(",").map(Number);
+        let v = Number(document.getElementById("v6").value);
+
+        if (array.length !== 10 || array.some(isNaN) || isNaN(v)) {
+            document.getElementById("show6").innerText = "Vui lòng nhập đúng 10 số và một số nguyên V.";
+            return;
+        }
+
+        let result = array.includes(v) ? "V is in the array" : "V is not in the array";
+        document.getElementById("show6").innerText = result;
+    });
+
+    // Bài 7
+    document.getElementById("d7").addEventListener("click", function() {
+        let array = document.getElementById("input7").value.split(",").map(Number);
+        let v = Number(document.getElementById("v7").value);
+
+        if (array.length !== 10 || array.some(isNaN) || isNaN(v)) {
+            document.getElementById("show7").innerText = "Vui lòng nhập đúng 10 số và một số nguyên V.";
+            return;
+        }
+
+        let index = array.indexOf(v);
+        if (index !== -1) {
+            for (let i = index; i < array.length - 1; i++) {
+                array[i] = array[i + 1];
+            }
+            array[array.length - 1] = 0;
+            document.getElementById("show7").innerText = `Mảng sau khi xóa V: [${array.join(", ")}]`;
+        } else {
+            document.getElementById("show7").innerText = "V không thuộc mảng.";
+        }
+    });
+
+    // Bài 8
+    document.getElementById("d8").addEventListener("click", function() {
+        let array = document.getElementById("input8").value.split(",").map(Number);
+
+        if (array.length !== 10 || array.some(isNaN)) {
+            document.getElementById("show8").innerText = "Vui lòng nhập đúng 10 số.";
+            return;
+        }
+
+        array.sort((a, b) => b - a);
+        document.getElementById("show8").innerText = `Mảng sau khi sắp xếp giảm dần: [${array.join(", ")}]`;
+    });
+
+    // Bài 9
+    document.getElementById("d9").addEventListener("click", function() {
+        let a = document.getElementById("input9a").value.split(",").map(Number);
+        let b = document.getElementById("input9b").value.split(",").map(Number);
+
+        if (a.length !== 10 || b.length !== 10 || a.some(isNaN) || b.some(isNaN)) {
+            document.getElementById("show9").innerText = "Vui lòng nhập đúng 2 mảng, mỗi mảng gồm 10 số.";
+            return;
+        }
+
+        let c = [...a, ...b];
+        document.getElementById("show9").innerText = `Mảng c gồm 20 phần tử: [${c.join(", ")}]`;
+    });
+</script>
+</body>
+</html>
